@@ -135,7 +135,30 @@ describe('PeerConnectionController', () => {
     afterEach(() => {
         unmockRTCPeerConnection();
         global.RTCRtpReceiver = originalRTCRtpReceiver;
+        jest.restoreAllMocks();
         jest.resetAllMocks();
+    });
+
+    it.each([
+        { name: Flags.UseMic, useMic: true, useCamera: false },
+        { name: Flags.UseCamera, useMic: false, useCamera: true }
+    ])('warns when $name is enabled with data-channel-only mode', async ({ useMic, useCamera }) => {
+        const warning = jest.spyOn(Logger, 'Warning').mockImplementation(() => {});
+        const controller = Object.create(
+            PeerConnectionController.prototype
+        ) as PeerConnectionController;
+        controller.config = {
+            isFlagEnabled: (flag: string) => flag === Flags.DataChannelOnly
+        } as unknown as Config;
+        controller.peerConnection = {
+            getTransceivers: jest.fn((): RTCRtpTransceiver[] => [])
+        } as unknown as RTCPeerConnection;
+
+        await controller.setupTransceiversAsync(useMic, useCamera);
+
+        expect(warning).toHaveBeenCalledWith(
+            'UseMic and UseCamera are ignored when DataChannelOnly is enabled.'
+        );
     });
 
     it('does not request media when creating an offer in data-channel-only mode', async () => {

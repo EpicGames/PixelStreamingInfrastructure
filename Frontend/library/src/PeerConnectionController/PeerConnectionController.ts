@@ -436,6 +436,9 @@ export class PeerConnectionController {
      */
     async setupTransceiversAsync(useMic: boolean, useCamera: boolean) {
         if (this.config.isFlagEnabled(Flags.DataChannelOnly)) {
+            if (useMic || useCamera) {
+                Logger.Warning('UseMic and UseCamera are ignored when DataChannelOnly is enabled.');
+            }
             for (const transceiver of this.peerConnection?.getTransceivers() ?? []) {
                 transceiver.direction = 'inactive';
             }
