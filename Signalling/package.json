@@ -49,7 +49,7 @@
         "logform": "^2.7.0",
         "winston": "^3.17.0",
         "winston-daily-rotate-file": "^5.0.0",
-        "ws": "^8.18.0"
+        "ws": "^7.5.14"
     },
     "peerDependencies": {
         "@epicgames-ps/lib-pixelstreamingcommon-ue5.8": "^0.1.0"
