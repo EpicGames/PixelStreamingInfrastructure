@@ -1,5 +1,11 @@
 # @epicgames-ps/pixelstreaming-sfu
 
+## 1.2.1
+
+### Patch Changes
+
+- 94c709b: Bump ws to ^7.5.14 to fix a memory-exhaustion DoS via unbounded automatic pong responses.
+
 ## 1.2.0
 
 ### Minor Changes
