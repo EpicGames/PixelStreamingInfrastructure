@@ -23,7 +23,7 @@
         "@types/assert": "^1.5.10",
         "@types/node": "^22.20.8",
         "@types/ws": "^8.5.10",
-        "rimraf": "^6.1.4",
+        "rimraf": "^6.1.5",
         "typescript": "^5.7.3"
     }
 }
