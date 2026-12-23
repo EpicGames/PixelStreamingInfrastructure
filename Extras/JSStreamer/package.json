@@ -30,8 +30,8 @@
         "rimraf": "^6.1.5",
         "ts-loader": "^9.6.2",
         "typescript": "^5.7.3",
-        "typescript-eslint": "8.75.0",
-        "webpack": "^5.113.0",
+        "typescript-eslint": "8.76.0",
+        "webpack": "^5.114.1",
         "webpack-cli": "^6.0.1",
         "webpack-dev-server": "^5.2.7",
         "webpack-node-externals": "^3.0.0"
