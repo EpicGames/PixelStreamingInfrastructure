@@ -297,9 +297,9 @@ export class WebXRController {
 
     arePointsEqual(a: DOMPointReadOnly, b: DOMPointReadOnly): boolean {
         return (
-            Math.abs(a.x - b.x) >= this.EPSILON &&
-            Math.abs(a.y - b.y) >= this.EPSILON &&
-            Math.abs(a.z - b.z) >= this.EPSILON
+            Math.abs(a.x - b.x) <= this.EPSILON &&
+            Math.abs(a.y - b.y) <= this.EPSILON &&
+            Math.abs(a.z - b.z) <= this.EPSILON
         );
     }
 
@@ -332,19 +332,19 @@ export class WebXRController {
             shouldSendEyeViews = leftEyeProjUnchanged == false || rightEyeProjUnchanged == false;
         }
 
-        const leftEyeRelativePos = new DOMPointReadOnly(
-            this.leftView.transform.position.x - this.xrViewerPose.transform.position.x,
-            this.leftView.transform.position.y - this.xrViewerPose.transform.position.y,
-            this.leftView.transform.position.z - this.xrViewerPose.transform.position.z,
-            1.0
-        );
-
-        const rightEyeRelativePos = new DOMPointReadOnly(
-            this.leftView.transform.position.x - this.xrViewerPose.transform.position.x,
-            this.leftView.transform.position.y - this.xrViewerPose.transform.position.y,
-            this.leftView.transform.position.z - this.xrViewerPose.transform.position.z,
-            1.0
-        );
+        // Each eye position expressed in the head (viewer pose) frame. This is what UE derives from the
+        // XREyeViews message (eye transform relative to the HMD), so it only changes when the IPD / headset
+        // changes - not on every head turn, as a plain world-space subtraction does.
+        const headInv = this.xrViewerPose.transform.inverse.matrix;
+        const toHead = (p: DOMPointReadOnly) =>
+            new DOMPointReadOnly(
+                headInv[0] * p.x + headInv[4] * p.y + headInv[8] * p.z + headInv[12],
+                headInv[1] * p.x + headInv[5] * p.y + headInv[9] * p.z + headInv[13],
+                headInv[2] * p.x + headInv[6] * p.y + headInv[10] * p.z + headInv[14],
+                1.0
+            );
+        const leftEyeRelativePos = toHead(this.leftView.transform.position);
+        const rightEyeRelativePos = toHead(this.rightView.transform.position);
 
         // Check if relative eye pos has changed (e.g IPD changed)
         if (
